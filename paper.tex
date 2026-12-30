@@ -1,0 +1,155 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[A one-insider equilibrium]{A one-insider equilibrium with power-law values}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Glosten equilibrium, limit order book, price impact, power-law tail, informed trading}
+\begin{document}
+\begin{abstract}
+A Gaussian limit order book can support a single informed trader even when the derivative of the upper conditional mean of value tends to a number greater than one. Fixing a Laplace law for orders leads to a positive integral operator. Its action on exponentials determines the tail index, and a contraction for the remainder gives an exact equilibrium. The fundamental value can have any prescribed finite number of moments.
+\end{abstract}
+\maketitle
+\section{The competition question}
+In the one-insider model of \cite[Definition 2.1]{CW}, $V$ is the privately observed value, $X$ the informed order, $Z$ independent Gaussian noise and $Y=X+Z$. The equilibrium equations are
+\begin{equation}\label{book}
+ h(y)=
+ \begin{cases}
+ \E[V\mid Y\ge y],&y>0,\\
+ \E[V\mid Y\le y],&y<0,
+ \end{cases}
+ \qquad F(x)=\E h(x+Z),\qquad V=F(X),
+\end{equation}
+with $h$ nondecreasing and nonconstant. Let $\Psi(v)=\E[V\mid V>v]$. The competition question in \cite{MF}, motivated by \cite[eq.~(5.31)]{CW} and \cite{FMF}, asks whether the number $N$ of insiders must exceed $\rho=\lim_{v\to\infty}\Psi'(v)$ unless $\rho=1$. The regular variation calculation preceding (5.31) treats $N>1$. We address the formulation allowing $N=1$ and leave the restriction to $N>1$ open.
+
+\begin{theorem}\label{main}
+For $0<a<1$ let $X$ have density $p(t)=e^{-|t|}/2$ and let $Z$ be an independent centered normal with variance
+\[
+ \sigma^2=\frac{-\log(1-a)}{a(1-a)}.
+\]
+There is a smooth increasing bijection $F$ such that $V=F(X)$ gives an equilibrium \eqref{book} with unique optimal order $X$. Moreover
+\[
+ \Pp(V>v)\sim\tfrac12v^{-1/a},\qquad
+ \lim_{v\to\infty}\Psi'(v)=\frac1{1-a}>1=N .
+\]
+\end{theorem}
+In particular $a=1/4$ gives a finite third absolute moment and $\rho=4/3$. For any prescribed finite $p_0>0$, choosing $a<\min(1,1/p_0)$ gives $\E|V|^{p_0}<\infty$.
+
+\section{The operator on positive orders}
+Write $q$ and $S$ for the density and survival function of $Z$, and $D(y)=\Pp(Y\ge y)$. For a function $f$ on $(0,\infty)$ use its odd extension for values, zero at the origin. Conditioning and reflection give, for $y>0$ and $x\ge0$,
+\begin{align}
+ H_f(y)&=\frac1{D(y)}\int_0^\infty f(t)p(t)\{S(y-t)-S(y+t)\}\dd t,\label{H}\\
+ Kf(x)&=\int_0^\infty\{q(y-x)-q(y+x)\}H_f(y)\dd y.\label{K}
+\end{align}
+Here $H_f$ is the positive quote and $Kf$ the Gaussian convolution of its odd extension. We work with functions bounded by a multiple of $e^{a t}$ on the positive half-line. The estimates below give absolute convergence. Both kernels are positive in the interior, and $0\le H_1\le1$, so
+\begin{equation}\label{loss}
+ K1(x)\le 2\Pp(Z\le x)-1<1.
+\end{equation}
+If the odd extension of $f$ is nondecreasing, so is that of $Kf$. Indeed for $y_2>y_1>0$, $S(y_2-t)/S(y_1-t)$ increases in $t$ by log-concavity of the Gaussian survival function. The latter follows from the increasing Gaussian hazard, by differentiating $q/S$ and using $y S(y)\le \sigma^2q(y)$ for $y>0$. The posterior densities proportional to $p(t)S(y-t)$ are therefore likelihood-ratio ordered. Taking expectations gives monotonicity of $H_f$, which is nonnegative by \eqref{H}. Odd extension and convolution preserve this order.
+
+\begin{lemma}\label{exp}
+For $0<c<1$ put $T_c(x)=e^{cx}$ on $x>0$, $T_c(0)=0$. As the argument tends to $+\infty$, for some $d>0$,
+\begin{align*}
+ H_{T_c}(y)&=C_ce^{cy}+O(e^{-d y^2}),&
+ C_c&=\frac{\exp(((1-c)^2-1)\sigma^2/2)}{1-c},\\
+ KT_c(x)&=M(c)e^{cx}+O(e^{-d x^2}),&
+ M(c)&=\frac{\exp(-c(1-c)\sigma^2)}{1-c}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+For $l=1$ and $l=1-c$, respectively, the positive contributions to $D$ and the numerator in \eqref{H} are restrictions to $t>0$ of
+\[
+ \frac12\int_{\R}e^{-lt}S(y-t)\dd t
+ =\frac{e^{-ly}}{2l}\E e^{lZ}.
+\]
+This follows by integrating over $t\ge y-Z$. The artificial negative contribution and the true one are bounded in absolute value by a constant times $\int_0^\infty e^{lu}S(y+u)\dd u=O(e^{-d y^2})$, using $(y+u)^2\ge y^2+u^2$. Division gives the first formula, decreasing $d$ when needed. The error is bounded on compact positive intervals reaching zero because $D$ stays positive. Convolving the leading exponential on the full line multiplies it by $\exp(c^2\sigma^2/2)$. The positive-side error has Gaussian decay after convolution, and on the negative half-line the difference from that exponential is $O(e^{c|y|})$, with Gaussian-small contribution as $x\to\infty$. This proves the second formula.
+\end{proof}
+
+\section{Solving for the price and checking incentives}
+\begin{proof}[Proof of Theorem \ref{main}]
+Our choice of variance gives $M(a)=M(0)=1$. Strict convexity of $\log M$ gives $M(b)<1$ whenever $0<b<a$. Fix such $b$. By Lemma \ref{exp}, $KT_b(x)\le r e^{bx}$ for some $r<1$ and $x\ge R$. On $[0,R]$ the function $KT_b$ is bounded and $K1\le1-\delta$ with $\delta>0$ by \eqref{loss}. Thus for $w(x)=e^{bx}+C$ we may choose $C>0$ so that $Kw\le w-1$ on $[0,R]$. For $x\ge R$ we have
+\[
+ \frac{w(x)-Kw(x)}{w(x)}\ge\frac{(1-r)e^{bR}}{e^{bR}+C}>0 .
+\]
+Values assigned at the single point zero do not affect the integrals. Positivity now gives $\|K\|_w<1$ for the norm $\|u\|_w=\sup_{x\ge0}|u(x)|/w(x)$ on measurable functions of finite norm.
+
+The residual $E=KT_a-T_a$ is bounded by Lemma \ref{exp} and local boundedness. Hence
+\[
+ f=T_a+\sum_{j=0}^\infty K^j E
+\]
+has a correction converging in the weighted norm. Applying $K$ to the correction gives $Kf=f$. The partial sums telescope to iterates of $K$ on $T_a$, so the odd extension $F$ is nondecreasing. Also $f(x)=e^{ax}+O(e^{bx})$ at infinity.
+
+Let $h$ be the odd extension of $H_f$. By positivity and $|f-T_a|\le C' w$, the error in the quote is bounded by $C'(H_{T_b}+CH_1)$, so
+\[
+ h(y)=C_a e^{ay}+O(e^{by})\quad(y\to\infty).
+\]
+This quote is nondecreasing and nonconstant. By odd symmetry the fixed point is $F=q*h$ on $\R$. It is smooth and $F'(x)>0$ everywhere, since the distributional derivative of $h$ is a nonzero positive measure and the Gaussian kernel is strictly positive. All differentiations are justified by exponential growth and Gaussian decay. More precisely, convolving the positive-side error with $q'$ costs at most a constant times $e^{bx}\int e^{bz}|q'(z)|\dd z$. The negative-side correction to the full exponential has Gaussian decay after convolution as in Lemma \ref{exp}. Therefore
+\[
+ F'(x)=aC_a e^{a^2\sigma^2/2}e^{ax}+O(e^{bx})
+       =ae^{ax}+O(e^{bx})\qquad(x\to\infty).
+\]
+In particular $F$ is a strictly increasing bijection by oddness and the asymptotic for $f$.
+
+With $V=F(X)$, independence of $V$ and $Z$ holds and \eqref{H} is exactly the required conditional quote. Given $V=v$, the expected profit from a real order $u$ is
+\[
+ vu-\E\int_0^u h(Z+s)\dd s=vu-\int_0^u F(s)\dd s .
+\]
+Its derivative changes sign from positive to negative at $F^{-1}(v)$, proving optimality and uniqueness. Fubini is valid by the exponential growth bound. The equilibrium costs are integrable as well since $\E[|X|e^{a|X|}+e^{a|X+Z|}]<\infty$.
+
+Finally, $\Pp(V>F(x))=e^{-x}/2$ for $x>0$, giving the stated power law. The conditional mean satisfies
+\[
+ J(x):=\Psi(F(x))=e^x\int_x^\infty F(t)e^{-t}\dd t
+ =\frac{e^{ax}}{1-a}+O(e^{bx}),\qquad J'(x)=J(x)-F(x).
+\]
+Dividing by $F'(x)$ proves the claimed limit. The factor from Gaussian convolution in $M(a)$ remains of order one at arbitrarily large orders. Dropping it would change the fixed point equation for the exponent.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{CW} U.~\c Cetin and H.~Waelbroeck, \emph{Informed trading, limit order book and implementation shortfall: equilibrium and asymptotics}, \href{https://arxiv.org/abs/2003.04425v1}{arXiv:2003.04425v1}.
+\bibitem{FMF} U.~\c Cetin and H.~Waelbroeck, \emph{Power laws in market microstructure}, \href{https://doi.org/10.3934/fmf.2023003}{Front. Math. Finance \textbf{2} (2023), 56--98}.
+\bibitem{MF} MathFinLib, \href{https://github.com/formal-applied-math/mathfinlib/issues/1438}{MF-OP-093}, competition with fat-tailed values.
+\end{thebibliography}
+\end{document}
